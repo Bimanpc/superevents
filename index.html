@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Event Object</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8edf5;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #999;
+        }
+
+        h1 {
+            color: #174a80;
+        }
+
+        button {
+            background: #1769aa;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            margin: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        button:hover {
+            background: #0c4275;
+        }
+
+        #output {
+            background: #17212f;
+            color: #00ff99;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+            border-radius: 8px;
+            min-height: 100px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>JavaScript Event Object</h1>
+
+    <h3>Το αντικείμενο Event και συναρτήσεις</h3>
+
+    <p>
+        Πάτησε το κουμπί για να εμφανιστούν
+        πληροφορίες σχετικά με το συμβάν.
+    </p>
+
+    <button onclick="fun(event)">
+        CLICK HERE
+    </button>
+
+    <button onclick="showInfo(event)">
+        EVENT INFO
+    </button>
+
+    <div id="output">
+        Waiting for event...
+    </div>
+
+</div>
+
+<script>
+
+    function fun(event) {
+
+        console.log(event.target);
+        console.log(event.type);
+
+        document.getElementById("output").textContent =
+            "EVENT TARGET: " + event.target.tagName +
+            "\nEVENT TYPE: " + event.type +
+            "\nELEMENT: " + event.target.textContent;
+    }
+
+    function showInfo(event) {
+
+        document.getElementById("output").textContent =
+            "Event Information\n\n" +
+            "Target: " + event.target.tagName + "\n" +
+            "Type: " + event.type + "\n" +
+            "Button: " + event.target.textContent;
+    }
+
+</script>
+
+</body>
+</html>
